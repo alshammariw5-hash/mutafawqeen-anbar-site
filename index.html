@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ثانوية المتفوقين الثانية للبنين - الأنبار</title>
+  <style>
+    :root {
+      --primary: #0f294a;
+      --secondary: #1e4d7b;
+      --accent: #c59b27;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 4px;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-right: 18px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero img.banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 24px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-content p {
+      font-size: 1.08rem;
+      color: #f3f4f6;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #111827;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 22px;
+      border-right: 5px solid var(--accent);
+      padding-right: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .principal-card {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .principal-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .principal-info h3 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.25rem;
+    }
+
+    .principal-role {
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .news-body {
+      padding: 20px;
+    }
+
+    .news-body h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .news-body p {
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--primary);
+      color: #e5e7eb;
+      text-align: center;
+      padding: 22px 16px;
+      margin-top: 40px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 700px) {
+      .principal-card {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        height: 340px;
+      }
+      .hero-content h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <img src="logo.png" alt="شعار ثانوية المتفوقين الثانية للبنين - الأنبار" />
+        <span class="brand-title">ثانوية المتفوقين الثانية للبنين - الأنبار</span>
+      </div>
+      <nav>
+        <a href="#about">عن المدرسة</a>
+        <a href="#principal">كلمة الإدارة</a>
+        <a href="#news">الأخبار</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="banner.jpg" alt="غلاف ثانوية المتفوقين الثانية للبنين - الأنبار" class="banner-img" />
+    <div class="hero-content">
+      <h1>ثانوية المتفوقين الثانية للبنين - الأنبار</h1>
+      <p>بيئة تعليمية محفزة لصناعة التفوق العلمي والتميز الأكاديمي وبناء جيل مبدع</p>
+      <a href="#news" class="btn">اطلع على أحدث الأخبار</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="about">
+      <h2 class="section-title">رسالتنا التعليمية</h2>
+      <div class="card" style="padding: 22px; margin-bottom: 40px;">
+        <p>
+          تسعى ثانوية المتفوقين الثانية للبنين في محافظة الأنبار إلى تقديم تعليم نوعي متميز يجمع بين الأصالة والانضباط والأساليب الحديثة، وتنمية قدرات الطلبة العلمية والبحثية في أجواء داعمة للطموح والنجاح.
+        </p>
+      </div>
+    </section>
+
+    <section id="principal">
+      <h2 class="section-title">إدارة المدرسة</h2>
+      <div class="card principal-card" style="margin-bottom: 40px;">
+        <img src="principal.jpg" alt="مدير ثانوية المتفوقين الثانية للبنين - الأنبار" />
+        <div class="principal-info">
+          <h3>كلمة إدارة المدرسة</h3>
+          <span class="principal-role">ثانوية المتفوقين الثانية للبنين - الأنبار</span>
+          <p>
+            نرحب بأبنائنا الطلبة وأولياء الأمور الكرام في الموقع الإلكتروني للمدرسة. نعمل معاً على توفير بيئة تعليمية منظمة ومحفزة ترتقي بمستوى التحصيل العلمي والأنشطة المدرسية نحو آفاق أرحب من التميز.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2 class="section-title">أحدث الأخبار والأنشطة</h2>
+      <div class="grid-2">
+        <article class="card news-card">
+          <img src="news-1.jpg" alt="نشاط علمي ومختبري للطلبة" />
+          <div class="news-body">
+            <h3>تفعيل الأنشطة العلمية والمختبرية</h3>
+            <p>
+              متابعة مستمرة للتطبيقات العملية والتجارب العلمية لتعزيز الفهم التطبيقي وتنمية روح الاستكشاف لدى الطلبة.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 ثانوية المتفوقين الثانية للبنين - الأنبار
+  </footer>
+
+</body>
+</html>
+
