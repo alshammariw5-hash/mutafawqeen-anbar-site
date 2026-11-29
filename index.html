@@ -21,6 +21,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       background-color: var(--bg);
@@ -68,10 +72,15 @@
       font-weight: 700;
     }
 
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
     nav a {
       color: #fff;
       text-decoration: none;
-      margin-right: 18px;
       font-weight: 500;
       transition: color 0.2s;
     }
@@ -135,6 +144,10 @@
       padding: 0 20px;
     }
 
+    section {
+      margin-bottom: 44px;
+    }
+
     .section-title {
       font-size: 1.5rem;
       color: var(--primary);
@@ -147,7 +160,12 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
-      margin-bottom: 44px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
 
     .card {
@@ -155,6 +173,11 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      padding: 20px;
+    }
+
+    .card.no-pad {
+      padding: 0;
     }
 
     .principal-card {
@@ -162,7 +185,6 @@
       grid-template-columns: 240px 1fr;
       gap: 20px;
       align-items: center;
-      padding: 20px;
     }
 
     .principal-card img {
@@ -195,13 +217,46 @@
       padding: 20px;
     }
 
-    .news-body h3 {
+    .news-body h3,
+    .card h3 {
       color: var(--primary);
       margin-bottom: 8px;
     }
 
-    .news-body p {
+    .news-body p,
+    .card p {
       color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eef3f8;
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-item {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
     }
 
     footer {
@@ -237,7 +292,10 @@
       <nav>
         <a href="#about">عن المدرسة</a>
         <a href="#principal">كلمة الإدارة</a>
+        <a href="#announcements">الإعلانات</a>
         <a href="#news">الأخبار</a>
+        <a href="#achievements">الإنجازات</a>
+        <a href="#contact">التواصل</a>
       </nav>
     </div>
   </header>
@@ -247,14 +305,14 @@
     <div class="hero-content">
       <h1>ثانوية المتفوقين الثانية للبنين - الأنبار</h1>
       <p>بيئة تعليمية محفزة لصناعة التفوق العلمي والتميز الأكاديمي وبناء جيل مبدع</p>
-      <a href="#news" class="btn">اطلع على أحدث الأخبار</a>
+      <a href="#announcements" class="btn">اطلع على الإعلانات</a>
     </div>
   </section>
 
   <main class="container">
     <section id="about">
       <h2 class="section-title">رسالتنا التعليمية</h2>
-      <div class="card" style="padding: 22px; margin-bottom: 40px;">
+      <div class="card">
         <p>
           تسعى ثانوية المتفوقين الثانية للبنين في محافظة الأنبار إلى تقديم تعليم نوعي متميز يجمع بين الأصالة والانضباط والأساليب الحديثة، وتنمية قدرات الطلبة العلمية والبحثية في أجواء داعمة للطموح والنجاح.
         </p>
@@ -263,7 +321,7 @@
 
     <section id="principal">
       <h2 class="section-title">إدارة المدرسة</h2>
-      <div class="card principal-card" style="margin-bottom: 40px;">
+      <div class="card principal-card">
         <img src="principal.jpg" alt="مدير ثانوية المتفوقين الثانية للبنين - الأنبار" />
         <div class="principal-info">
           <h3>كلمة إدارة المدرسة</h3>
@@ -275,10 +333,31 @@
       </div>
     </section>
 
+    <section id="announcements">
+      <h2 class="section-title">الإعلانات والتنويهات</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">إعلان مدرسي</span>
+          <h3>تنظيم الدوام والمواظبة</h3>
+          <p>يُرجى من الطلبة الالتزام بالحضور المبكر والزي المدرسي المعتمد وفق التعليمات الإدارية.</p>
+        </div>
+        <div class="card">
+          <span class="badge">جدول ومتابعة</span>
+          <h3>متابعة التحصيل الدراسي</h3>
+          <p>سيتم نشر التنويهات الخاصة بالاختبارات الشهرية والجداول الدراسية أولاً بأول عبر هذا القسم.</p>
+        </div>
+        <div class="card">
+          <span class="badge">أولياء الأمور</span>
+          <h3>لقاءات التواصل التربوي</h3>
+          <p>تخصيص مواعيد دورية لمراجعة أولياء الأمور والاطلاع على مستوى أبنائهم العلمي والسلوكي.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="news">
       <h2 class="section-title">أحدث الأخبار والأنشطة</h2>
       <div class="grid-2">
-        <article class="card news-card">
+        <article class="card no-pad news-card">
           <img src="news-1.jpg" alt="نشاط علمي ومختبري للطلبة" />
           <div class="news-body">
             <h3>تفعيل الأنشطة العلمية والمختبرية</h3>
@@ -289,6 +368,40 @@
         </article>
       </div>
     </section>
+
+    <section id="achievements">
+      <h2 class="section-title">الإنجازات والتميز</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>التميز العلمي والبحثي</h3>
+          <p>تشجيع المشاريع الطلابية والابتكارات العلمية وتنمية مهارات التفكير النقدي وحل المشكلات.</p>
+        </div>
+        <div class="card">
+          <h3>المشاركات والأنشطة اللاصفية</h3>
+          <p>مشاركة الطلبة في المسابقات الثقافية والرياضية والعلمية التي تعزز روح التعاون والانتماء.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">التواصل مع المدرسة</h2>
+      <div class="card">
+        <ul class="contact-list">
+          <li class="contact-item">
+            <strong>الموقع الجغرافي</strong>
+            <span>محافظة الأنبار - العراق</span>
+          </li>
+          <li class="contact-item">
+            <strong>الهاتف الرسمي</strong>
+            <span>أضف رقم هاتف المدرسة هنا</span>
+          </li>
+          <li class="contact-item">
+            <strong>البريد الإلكتروني</strong>
+            <span>أضف البريد الإلكتروني الرسمي هنا</span>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -297,4 +410,3 @@
 
 </body>
 </html>
-
