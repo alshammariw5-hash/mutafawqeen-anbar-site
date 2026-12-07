@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ثانوية المتفوقين الثانية للبنين - الأنبار | الموقع الرسمي</title>
-  <meta name="description" content="الموقع الإلكتروني الرسمي لثانوية المتفوقين الثانية للبنين في الأنبار - العراق. تابع أحدث الأخبار، الإعلانات المدرسية، كلمة الإدارة، والإنجازات العلمية." />
-  <meta name="keywords" content="ثانوية المتفوقين الثانية للبنين, ثانوية المتفوقين الثانية في الأنبار, مدارس المتفوقين الأنبار, الرمادي, تربية الأنبار" />
+  <meta name="description" content="الموقع الإلكتروني الرسمي لثانوية المتفوقين الثانية للبنين في الأنبار - العراق. تابع أحدث الأخبار، الإعلانات المدرسية، كلمة الإدارة، الإنجازات العلمية، ومكتبات المدرسين." />
+  <meta name="keywords" content="ثانوية المتفوقين الثانية للبنين, ثانوية المتفوقين الثانية في الأنبار, مدارس المتفوقين الأنبار, الرمادي, تربية الأنبار, مكتبات المدرسين" />
   <meta name="author" content="إدارة ثانوية المتفوقين الثانية للبنين - الأنبار" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://alshammariw5-hash.github.io/mutafawqeen-anbar-site/" />
@@ -13,7 +13,7 @@
   <!-- بيانات المشاركة في مواقع التواصل -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ثانوية المتفوقين الثانية للبنين - الأنبار" />
-  <meta property="og:description" content="البوابة الإلكترونية الرسمية لثانوية المتفوقين الثانية في الأنبار - أخبار المدرسة، الإعلانات، والأنشطة العلمية." />
+  <meta property="og:description" content="البوابة الإلكترونية الرسمية لثانوية المتفوقين الثانية في الأنبار - أخبار المدرسة، الإعلانات، الأنشطة العلمية، ومكتبات المدرسين." />
   <meta property="og:url" content="https://alshammariw5-hash.github.io/mutafawqeen-anbar-site/" />
   <meta property="og:image" content="https://alshammariw5-hash.github.io/mutafawqeen-anbar-site/banner.jpg" />
 
@@ -44,6 +44,9 @@
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #15803d;
+      --danger: #b91c1c;
     }
 
     * {
@@ -159,14 +162,56 @@
       margin-bottom: 22px;
     }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
     .btn {
       display: inline-block;
       background-color: var(--accent);
       color: #111827;
-      padding: 10px 26px;
+      padding: 10px 24px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--secondary);
+    }
+
+    .btn-danger {
+      background-color: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      border-radius: 7px;
     }
 
     .container {
@@ -270,6 +315,198 @@
       margin-bottom: 10px;
     }
 
+    .badge-video {
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .badge-drive {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    /* أنماط قسم مكتبات المدرسين */
+    .library-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .auth-status {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .auth-box,
+    .teacher-panel {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-group textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: #eef3f8;
+      color: var(--primary);
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .teacher-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .teacher-meta {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .teacher-bio {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .materials-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .material-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .material-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .material-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .material-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .material-link {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .material-link:hover {
+      text-decoration: underline;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .status-ok {
+      color: var(--success);
+    }
+
+    .status-err {
+      color: var(--danger);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     .contact-list {
       list-style: none;
       display: grid;
@@ -325,6 +562,7 @@
         <a href="#principal">كلمة الإدارة</a>
         <a href="#announcements">الإعلانات</a>
         <a href="#news">الأخبار</a>
+        <a href="#teachers-library">مكتبات المدرسين</a>
         <a href="#achievements">الإنجازات</a>
         <a href="#contact">التواصل</a>
       </nav>
@@ -336,7 +574,10 @@
     <div class="hero-content">
       <h1>ثانوية المتفوقين الثانية للبنين - الأنبار</h1>
       <p>صرحٌ علميٌّ رائد في محافظة الأنبار يغرسُ حبَّ المعرفة، ويصنعُ قادة المستقبل بالعلمِ والانضباطِ والتميّز</p>
-      <a href="#announcements" class="btn">تصفح إعلانات المدرسة</a>
+      <div class="hero-actions">
+        <a href="#announcements" class="btn">تصفح إعلانات المدرسة</a>
+        <a href="#teachers-library" class="btn btn-secondary">مكتبات المدرسين</a>
+      </div>
     </div>
   </section>
 
@@ -400,6 +641,102 @@
       </div>
     </section>
 
+    <!-- قسم مكتبات المدرسين -->
+    <section id="teachers-library">
+      <h2 class="section-title">مكتبات المدرسين والمحاضرات العلمية</h2>
+      <div class="card">
+        <div class="library-topbar">
+          <div class="auth-status" id="authStatusText">وضع التصفح: متاح للجميع</div>
+          <div class="material-actions">
+            <button type="button" class="btn btn-sm" id="toggleLoginBtn">دخول الأساتذة</button>
+            <button type="button" class="btn btn-sm btn-outline hidden" id="logoutBtn">تسجيل الخروج</button>
+          </div>
+        </div>
+
+        <!-- نموذج تسجيل الدخول للأساتذة -->
+        <div class="auth-box hidden" id="loginPanel">
+          <h3>تسجيل دخول الأساتذة</h3>
+          <p>سجّل الدخول لإضافة معلوماتك وإنشاء مكتبتك ورفع روابط Google Drive وفيديوهات YouTube.</p>
+
+          <form id="emailLoginForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="loginEmail">البريد الإلكتروني</label>
+                <input type="email" id="loginEmail" placeholder="example@gmail.com" required />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">كلمة السر</label>
+                <input type="password" id="loginPassword" placeholder="أدخل كلمة السر" required />
+              </div>
+            </div>
+            <div class="material-actions" style="margin-top: 14px;">
+              <button type="submit" class="btn btn-sm">دخول بالبريد وكلمة السر</button>
+              <button type="button" class="btn btn-sm btn-outline" id="googleLoginBtn">الدخول عبر Google</button>
+            </div>
+          </form>
+          <div id="authMessage" class="status-msg"></div>
+        </div>
+
+        <!-- لوحة إدارة ملف الأستاذ وإضافة المحاضرات بعد تسجيل الدخول -->
+        <div class="teacher-panel hidden" id="teacherDashboard">
+          <h3>إدارة مكتبتي ومعلوماتي كأستاذ</h3>
+          <p>يمكنك إدخال اسمك ومادتك ومعلوماتك وحفظها، ثم إضافة محاضراتك لتظهر مباشرة ضمن مكتبتك في الموقع.</p>
+
+          <form id="addMaterialForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="teacherName">اسم الأستاذ الكامل</label>
+                <input type="text" id="teacherName" placeholder="مثال: أ. محمد علي" required />
+              </div>
+              <div class="form-group">
+                <label for="teacherSubject">المادة / التخصص</label>
+                <input type="text" id="teacherSubject" placeholder="مثال: الرياضيات، الفيزياء، اللغة العربية" required />
+              </div>
+              <div class="form-group">
+                <label for="lectureTitle">عنوان المحاضرة أو الملف</label>
+                <input type="text" id="lectureTitle" placeholder="مثال: ملخص الفصل الثاني - المعادلات" required />
+              </div>
+              <div class="form-group">
+                <label for="lectureType">نوع المحتوى</label>
+                <select id="lectureType">
+                  <option value="drive">ملف / ملزمة (Google Drive)</option>
+                  <option value="youtube">شرح مرئي (YouTube)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="lectureUrl">رابط Google Drive أو YouTube</label>
+                <input type="url" id="lectureUrl" placeholder="https://drive.google.com/... أو https://youtu.be/..." required />
+              </div>
+              <div class="form-group">
+                <label for="teacherInfo">معلومات / نبذة عن الأستاذ أو المحاضرة (اختياري)</label>
+                <textarea id="teacherInfo" placeholder="مثال: مدرس مادة الرياضيات للصف الأول والثاني المتوسط - ملاحظات حول المحاضرة"></textarea>
+              </div>
+            </div>
+
+            <div class="material-actions" style="margin-top: 14px;">
+              <button type="submit" class="btn btn-sm">حفظ ونشر في مكتبتي</button>
+            </div>
+          </form>
+          <div id="dashboardMessage" class="status-msg"></div>
+        </div>
+
+        <!-- شريط تصفية المكتبات حسب المادة -->
+        <div class="filter-bar" id="subjectFilterBar">
+          <button type="button" class="filter-btn active" data-subject="ALL">جميع المواد</button>
+        </div>
+
+        <!-- عرض مكتبات الأساتذة -->
+        <div class="grid-3" id="teachersLibraryGrid">
+          <div class="card">
+            <p>جاري تحميل مكتبات المدرسين...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="achievements">
       <h2 class="section-title">ركائز التميز والإنجاز</h2>
       <div class="grid-2">
@@ -439,5 +776,320 @@
     جميع الحقوق محفوظة &copy; 2026 ثانوية المتفوقين الثانية للبنين - الأنبار
   </footer>
 
+  <!-- Firebase SDK (Compat CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // استبدل القيم التالية ببيانات تطبيق الويب الخاصة بك من إعدادات مشروع Firebase
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let allMaterials = [];
+    let selectedSubject = "ALL";
+
+    const toggleLoginBtn = document.getElementById("toggleLoginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginPanel = document.getElementById("loginPanel");
+    const emailLoginForm = document.getElementById("emailLoginForm");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const authMessage = document.getElementById("authMessage");
+    const authStatusText = document.getElementById("authStatusText");
+    const teacherDashboard = document.getElementById("teacherDashboard");
+    const addMaterialForm = document.getElementById("addMaterialForm");
+    const dashboardMessage = document.getElementById("dashboardMessage");
+    const teachersLibraryGrid = document.getElementById("teachersLibraryGrid");
+    const subjectFilterBar = document.getElementById("subjectFilterBar");
+
+    function escapeHtml(text = "") {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function setMessage(el, text, isError = false) {
+      el.textContent = text;
+      el.className = "status-msg " + (isError ? "status-err" : "status-ok");
+    }
+
+    function normalizeUrl(urlStr) {
+      try {
+        const parsed = new URL(urlStr.trim());
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+        return "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function renderFilters(teachersMap) {
+      const subjects = new Set();
+      Object.values(teachersMap).forEach((t) => {
+        if (t.subject && t.subject.trim()) {
+          subjects.add(t.subject.trim());
+        }
+      });
+
+      subjectFilterBar.innerHTML = `<button type="button" class="filter-btn ${selectedSubject === "ALL" ? "active" : ""}" data-subject="ALL">جميع المواد</button>`;
+      subjects.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn ${selectedSubject === subj ? "active" : ""}`;
+        btn.dataset.subject = subj;
+        btn.textContent = subj;
+        subjectFilterBar.appendChild(btn);
+      });
+
+      subjectFilterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSubject = btn.dataset.subject;
+          renderLibrary();
+        });
+      });
+    }
+
+    function groupByTeacher(entries) {
+      const grouped = {};
+      entries.forEach((item) => {
+        const teacherName = (item.teacherName || "أستاذ غير محدد").trim();
+        const subject = (item.subject || "عام").trim();
+        const key = `${teacherName}__${subject}`;
+
+        if (!grouped[key]) {
+          grouped[key] = {
+            teacherName,
+            subject,
+            info: item.teacherInfo || "",
+            items: []
+          };
+        }
+
+        if (item.teacherInfo && item.teacherInfo.trim()) {
+          grouped[key].info = item.teacherInfo.trim();
+        }
+
+        grouped[key].items.push(item);
+      });
+      return grouped;
+    }
+
+    function renderLibrary() {
+      const groupedAll = groupByTeacher(allMaterials);
+      renderFilters(groupedAll);
+
+      const filteredTeachers = Object.values(groupedAll).filter((t) =>
+        selectedSubject === "ALL" ? true : t.subject === selectedSubject
+      );
+
+      if (filteredTeachers.length === 0) {
+        teachersLibraryGrid.innerHTML = `
+          <div class="card">
+            <h3>لا توجد محاضرات منشورة بعد</h3>
+            <p>يمكن للأساتذة تسجيل الدخول وإضافة معلوماتهم ومحاضراتهم لتظهر هنا للطلبة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      teachersLibraryGrid.innerHTML = filteredTeachers
+        .map((teacher) => {
+          const itemsHtml = teacher.items
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+            .map((mat) => {
+              const safeUrl = normalizeUrl(mat.url);
+              const isYoutube = mat.type === "youtube";
+              const badgeClass = isYoutube ? "badge badge-video" : "badge badge-drive";
+              const badgeLabel = isYoutube ? "فيديو YouTube" : "ملف Google Drive";
+              const linkText = isYoutube ? "مشاهدة المحاضرة" : "فتح الملف";
+
+              return `
+                <li class="material-item">
+                  <div class="material-head">
+                    <span class="material-title">${escapeHtml(mat.title)}</span>
+                    <span class="${badgeClass}">${badgeLabel}</span>
+                  </div>
+                  <div class="material-actions">
+                    ${
+                      safeUrl
+                        ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="material-link">${linkText}</a>`
+                        : `<span class="status-err">رابط غير صالح</span>`
+                    }
+                    ${
+                      currentUser
+                        ? `<button type="button" class="btn-danger" data-delete-id="${escapeHtml(mat.id)}">حذف</button>`
+                        : ""
+                    }
+                  </div>
+                </li>
+              `;
+            })
+            .join("");
+
+          return `
+            <article class="teacher-card">
+              <div>
+                <h3>${escapeHtml(teacher.teacherName)}</h3>
+                <div class="teacher-meta">المادة: ${escapeHtml(teacher.subject)}</div>
+                ${
+                  teacher.info
+                    ? `<p class="teacher-bio">${escapeHtml(teacher.info)}</p>`
+                    : ""
+                }
+              </div>
+              <ul class="materials-list">${itemsHtml}</ul>
+            </article>
+          `;
+        })
+        .join("");
+
+      if (currentUser && db) {
+        teachersLibraryGrid.querySelectorAll("[data-delete-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.deleteId;
+            if (!id) return;
+            try {
+              await db.ref(`teachers_library/${id}`).remove();
+              setMessage(dashboardMessage, "تم حذف المحاضرة بنجاح.");
+            } catch (err) {
+              setMessage(dashboardMessage, "تعذر حذف المحاضرة: " + err.message, true);
+            }
+          });
+        });
+      }
+    }
+
+    toggleLoginBtn.addEventListener("click", () => {
+      loginPanel.classList.toggle("hidden");
+    });
+
+    if (isConfigured) {
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      db = firebase.database();
+
+      auth.onAuthStateChanged((user) => {
+        currentUser = user;
+        if (user) {
+          authStatusText.textContent = `تم تسجيل الدخول: ${user.email || "حساب أستاذ"}`;
+          toggleLoginBtn.classList.add("hidden");
+          logoutBtn.classList.remove("hidden");
+          loginPanel.classList.add("hidden");
+          teacherDashboard.classList.remove("hidden");
+        } else {
+          authStatusText.textContent = "وضع التصفح: متاح للجميع";
+          toggleLoginBtn.classList.remove("hidden");
+          logoutBtn.classList.add("hidden");
+          teacherDashboard.classList.add("hidden");
+        }
+        renderLibrary();
+      });
+
+      emailLoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        try {
+          await auth.signInWithEmailAndPassword(email, password);
+          setMessage(authMessage, "تم تسجيل الدخول بنجاح.");
+        } catch (err) {
+          setMessage(authMessage, "فشل تسجيل الدخول: " + err.message, true);
+        }
+      });
+
+      googleLoginBtn.addEventListener("click", async () => {
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          await auth.signInWithPopup(provider);
+          setMessage(authMessage, "تم تسجيل الدخول عبر Google بنجاح.");
+        } catch (err) {
+          setMessage(authMessage, "تعذر الدخول عبر Google: " + err.message, true);
+        }
+      });
+
+      logoutBtn.addEventListener("click", async () => {
+        try {
+          await auth.signOut();
+          setMessage(authMessage, "تم تسجيل الخروج.");
+        } catch (err) {
+          setMessage(dashboardMessage, "خطأ أثناء تسجيل الخروج: " + err.message, true);
+        }
+      });
+
+      addMaterialForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentUser) {
+          setMessage(dashboardMessage, "يجب تسجيل الدخول أولاً.", true);
+          return;
+        }
+
+        const teacherName = document.getElementById("teacherName").value.trim();
+        const subject = document.getElementById("teacherSubject").value.trim();
+        const title = document.getElementById("lectureTitle").value.trim();
+        const type = document.getElementById("lectureType").value;
+        const rawUrl = document.getElementById("lectureUrl").value.trim();
+        const teacherInfo = document.getElementById("teacherInfo").value.trim();
+        const safeUrl = normalizeUrl(rawUrl);
+
+        if (!safeUrl) {
+          setMessage(dashboardMessage, "يرجى إدخال رابط صحيح يبدأ بـ https:// أو http://", true);
+          return;
+        }
+
+        try {
+          const newRef = db.ref("teachers_library").push();
+          await newRef.set({
+            id: newRef.key,
+            teacherName,
+            subject,
+            teacherInfo,
+            title,
+            type,
+            url: safeUrl,
+            addedBy: currentUser.email || currentUser.uid,
+            createdAt: Date.now()
+          });
+
+          document.getElementById("lectureTitle").value = "";
+          document.getElementById("lectureUrl").value = "";
+          setMessage(dashboardMessage, "تم حفظ معلوماتك ونشر المحاضرة في مكتبتك بنجاح.");
+        } catch (err) {
+          setMessage(dashboardMessage, "حدث خطأ أثناء الحفظ: " + err.message, true);
+        }
+      });
+
+      db.ref("teachers_library").on("value", (snapshot) => {
+        const val = snapshot.val() || {};
+        allMaterials = Object.entries(val).map(([key, data]) => ({
+          id: key,
+          ...data
+        }));
+        renderLibrary();
+      });
+    } else {
+      teachersLibraryGrid.innerHTML = `
+        <div class="card">
+          <h3>بانتظار ربط إعدادات Firebase</h3>
+          <p>أدخل قيم <code>firebaseConfig</code> الخاصة بمشروعك في أسفل الكود لتفعيل الحفظ المباشر في قاعدة البيانات.</p>
+        </div>
+      `;
+    }
+  </script>
 </body>
 </html>
