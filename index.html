@@ -324,6 +324,16 @@
       color: #1d4ed8;
     }
 
+    .badge-upload {
+      background: #ecfdf5;
+      color: #15803d;
+    }
+
+    .badge-book {
+      background: #fffbeb;
+      color: #92400e;
+    }
+
     .library-topbar {
       display: flex;
       flex-wrap: wrap;
@@ -387,6 +397,11 @@
     .form-group textarea {
       min-height: 76px;
       resize: vertical;
+    }
+
+    .file-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .filter-bar {
@@ -643,7 +658,7 @@
       <h2 class="section-title">مكتبات المدرسين والمحاضرات العلمية</h2>
       <div class="card">
         <div class="library-topbar">
-          <div class="auth-status" id="authStatusText">وضع التصفح: متاح للجميع</div>
+          <div class="auth-status" id="authStatusText">وضع التصفح: متاح للجميع (سجّل الدخول لإضافة اسمك ومادتك)</div>
           <div class="material-actions">
             <button type="button" class="btn btn-sm" id="toggleLoginBtn">دخول الأساتذة</button>
             <button type="button" class="btn btn-sm btn-outline hidden" id="logoutBtn">تسجيل الخروج</button>
@@ -652,13 +667,13 @@
 
         <div class="auth-box hidden" id="loginPanel">
           <h3>تسجيل دخول الأساتذة</h3>
-          <p>سجّل الدخول بحساب الأستاذ المعتمد لإضافة معلوماتك وإنشاء مكتبتك ورفع روابط Google Drive وفيديوهات YouTube.</p>
+          <p>يجب تسجيل الدخول أولاً ليتمكن الأستاذ من إضافة اسمه ومادته ونشر الكتب والمحاضرات في مكتبته.</p>
 
           <form id="emailLoginForm">
             <div class="form-grid">
               <div class="form-group">
                 <label for="loginEmail">البريد الإلكتروني</label>
-                <input type="email" id="loginEmail" placeholder="أدخل البريد الإلكتروني المعتمد" required />
+                <input type="email" id="loginEmail" placeholder="أدخل البريد الإلكتروني" required />
               </div>
               <div class="form-group">
                 <label for="loginPassword">كلمة السر</label>
@@ -674,8 +689,8 @@
         </div>
 
         <div class="teacher-panel hidden" id="teacherDashboard">
-          <h3>إدارة مكتبتي ومعلوماتي كأستاذ</h3>
-          <p>يمكنك إدخال اسمك ومادتك ومعلوماتك وحفظها، ثم إضافة محاضراتك لتظهر مباشرة ضمن مكتبتك في الموقع.</p>
+          <h3>إضافة اسمي ومادتي ومكتبتي</h3>
+          <p>أدخل اسمك والمادة التي تدرّسها، ثم أضف كتاباً كاملاً أو ملفاً أو رابط شرح ليظهر ضمن مكتبتك للطلبة.</p>
 
           <form id="addMaterialForm">
             <div class="form-grid">
@@ -688,31 +703,40 @@
                 <input type="text" id="teacherSubject" placeholder="مثال: الرياضيات، الفيزياء، اللغة العربية" required />
               </div>
               <div class="form-group">
-                <label for="lectureTitle">عنوان المحاضرة أو الملف</label>
-                <input type="text" id="lectureTitle" placeholder="مثال: ملخص الفصل الثاني - المعادلات" required />
+                <label for="lectureTitle">عنوان الكتاب أو المحاضرة</label>
+                <input type="text" id="lectureTitle" placeholder="مثال: الكتاب المنهجي الكامل - الجزء الأول" required />
               </div>
               <div class="form-group">
-                <label for="lectureType">نوع المحتوى</label>
+                <label for="lectureType">طريقة الإضافة</label>
                 <select id="lectureType">
-                  <option value="drive">ملف / ملزمة (Google Drive)</option>
-                  <option value="youtube">شرح مرئي (YouTube)</option>
+                  <option value="book_link">كتاب كامل (رابط تحميل / قراءة مباشر)</option>
+                  <option value="upload">رفع ملف أو صورة من الجهاز (مع ضغط تلقائي للصور)</option>
+                  <option value="youtube">شرح مرئي (رابط YouTube)</option>
                 </select>
               </div>
             </div>
 
             <div class="form-grid">
-              <div class="form-group">
-                <label for="lectureUrl">رابط Google Drive أو YouTube</label>
-                <input type="url" id="lectureUrl" placeholder="https://drive.google.com/... أو https://youtu.be/..." required />
+              <div class="form-group hidden" id="fileUploadGroup">
+                <label for="lectureFile">اختر الملف من الجهاز</label>
+                <input type="file" id="lectureFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.txt" />
+                <span class="file-hint">يتم ضغط الصور تلقائياً لتصغير حجمها. للكتب الكبيرة يُفضّل اختيار "كتاب كامل (رابط تحميل / قراءة مباشر)".</span>
               </div>
+
+              <div class="form-group" id="urlInputGroup">
+                <label for="lectureUrl">رابط الكتاب أو المحاضرة</label>
+                <input type="url" id="lectureUrl" placeholder="https://github.com/.../releases/download/... أو https://youtu.be/..." required />
+                <span class="file-hint">مناسب للكتب الكاملة والملفات الكبيرة دون إثقال قاعدة البيانات.</span>
+              </div>
+
               <div class="form-group">
-                <label for="teacherInfo">معلومات / نبذة عن الأستاذ أو المحاضرة (اختياري)</label>
-                <textarea id="teacherInfo" placeholder="مثال: مدرس مادة الرياضيات للصف الأول والثاني المتوسط - ملاحظات حول المحاضرة"></textarea>
+                <label for="teacherInfo">نبذة عن الأستاذ أو المادة (اختياري)</label>
+                <textarea id="teacherInfo" placeholder="مثال: مدرس مادة الرياضيات للصف الأول والثاني المتوسط"></textarea>
               </div>
             </div>
 
             <div class="material-actions" style="margin-top: 14px;">
-              <button type="submit" class="btn btn-sm">حفظ ونشر في مكتبتي</button>
+              <button type="submit" class="btn btn-sm" id="saveMaterialBtn">حفظ ونشر في مكتبتي</button>
             </div>
           </form>
           <div id="dashboardMessage" class="status-msg"></div>
@@ -785,12 +809,13 @@
       measurementId: "G-Z6KBZ9GJTB"
     };
 
-    const AUTHORIZED_TEACHER_EMAIL = "alshammariw5@gmail.com";
+    const ADMIN_DELETE_EMAIL = "alshammariw5@gmail.com";
+    const MAX_DIRECT_FILE_BYTES = 2 * 1024 * 1024;
     const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
     let auth = null;
     let db = null;
     let currentUser = null;
-    let isAuthorizedTeacher = false;
+    let isAdminUser = false;
     let allMaterials = [];
     let selectedSubject = "ALL";
 
@@ -803,9 +828,26 @@
     const authStatusText = document.getElementById("authStatusText");
     const teacherDashboard = document.getElementById("teacherDashboard");
     const addMaterialForm = document.getElementById("addMaterialForm");
+    const lectureTypeSelect = document.getElementById("lectureType");
+    const fileUploadGroup = document.getElementById("fileUploadGroup");
+    const urlInputGroup = document.getElementById("urlInputGroup");
+    const lectureFileInput = document.getElementById("lectureFile");
+    const lectureUrlInput = document.getElementById("lectureUrl");
+    const saveMaterialBtn = document.getElementById("saveMaterialBtn");
     const dashboardMessage = document.getElementById("dashboardMessage");
     const teachersLibraryGrid = document.getElementById("teachersLibraryGrid");
     const subjectFilterBar = document.getElementById("subjectFilterBar");
+
+    function syncInputMode() {
+      const isUpload = lectureTypeSelect.value === "upload";
+      fileUploadGroup.classList.toggle("hidden", !isUpload);
+      urlInputGroup.classList.toggle("hidden", isUpload);
+      lectureFileInput.required = isUpload;
+      lectureUrlInput.required = !isUpload;
+    }
+
+    lectureTypeSelect.addEventListener("change", syncInputMode);
+    syncInputMode();
 
     function escapeHtml(text = "") {
       return String(text)
@@ -821,9 +863,17 @@
       el.className = "status-msg " + (isError ? "status-err" : "status-ok");
     }
 
-    function normalizeUrl(urlStr) {
+    function normalizeSafeHref(hrefStr) {
+      if (!hrefStr) return "";
+      const trimmed = hrefStr.trim();
+      if (trimmed.startsWith("data:")) {
+        if (/^data:(application\/pdf|image\/(jpeg|png|webp)|text\/plain|application\/(msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.ms-powerpoint|vnd\.openxmlformats-officedocument\.presentationml\.presentation));base64,/i.test(trimmed)) {
+          return trimmed;
+        }
+        return "";
+      }
       try {
-        const parsed = new URL(urlStr.trim());
+        const parsed = new URL(trimmed);
         if (parsed.protocol === "https:" || parsed.protocol === "http:") {
           return parsed.href;
         }
@@ -831,6 +881,43 @@
       } catch (_) {
         return "";
       }
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف من الجهاز."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressImageFile(file, maxWidth = 1280, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+            const approxBytes = Math.round((compressedDataUrl.length * 3) / 4);
+            resolve({ dataUrl: compressedDataUrl, approxBytes });
+          };
+          img.onerror = () => reject(new Error("تعذر معالجة الصورة للضغط."));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("تعذر قراءة الصورة."));
+        reader.readAsDataURL(file);
+      });
     }
 
     function renderFilters(teachersMap) {
@@ -895,8 +982,8 @@
       if (filteredTeachers.length === 0) {
         teachersLibraryGrid.innerHTML = `
           <div class="card">
-            <h3>لا توجد محاضرات منشورة بعد</h3>
-            <p>يمكن للأساتذة المعتمدين تسجيل الدخول وإضافة معلوماتهم ومحاضراتهم لتظهر هنا للطلبة.</p>
+            <h3>لا توجد محاضرات أو كتب منشورة بعد</h3>
+            <p>يمكن للأساتذة تسجيل الدخول وإضافة أسمائهم وموادهم ومحاضراتهم لتظهر هنا للطلبة.</p>
           </div>
         `;
         return;
@@ -907,26 +994,51 @@
           const itemsHtml = teacher.items
             .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
             .map((mat) => {
-              const safeUrl = normalizeUrl(mat.url);
+              const targetHref = normalizeSafeHref(mat.fileData || mat.url || "");
+              const isUpload = mat.type === "upload" || Boolean(mat.fileData);
               const isYoutube = mat.type === "youtube";
-              const badgeClass = isYoutube ? "badge badge-video" : "badge badge-drive";
-              const badgeLabel = isYoutube ? "فيديو YouTube" : "ملف Google Drive";
-              const linkText = isYoutube ? "مشاهدة المحاضرة" : "فتح الملف";
+              const isBookLink = mat.type === "book_link";
+
+              const badgeClass = isBookLink
+                ? "badge badge-book"
+                : isUpload
+                ? "badge badge-upload"
+                : isYoutube
+                ? "badge badge-video"
+                : "badge badge-drive";
+
+              const badgeLabel = isBookLink
+                ? "كتاب كامل"
+                : isUpload
+                ? `ملف مباشر${mat.fileName ? `: ${mat.fileName}` : ""}`
+                : isYoutube
+                ? "فيديو YouTube"
+                : "ملف / رابط";
+
+              const linkText = isBookLink
+                ? "فتح / تحميل الكتاب"
+                : isUpload
+                ? "فتح أو تحميل الملف"
+                : isYoutube
+                ? "مشاهدة المحاضرة"
+                : "فتح الملف";
+
+              const downloadAttr = isUpload && mat.fileName ? ` download="${escapeHtml(mat.fileName)}"` : "";
 
               return `
                 <li class="material-item">
                   <div class="material-head">
                     <span class="material-title">${escapeHtml(mat.title)}</span>
-                    <span class="${badgeClass}">${badgeLabel}</span>
+                    <span class="${badgeClass}">${escapeHtml(badgeLabel)}</span>
                   </div>
                   <div class="material-actions">
                     ${
-                      safeUrl
-                        ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="material-link">${linkText}</a>`
-                        : `<span class="status-err">رابط غير صالح</span>`
+                      targetHref
+                        ? `<a href="${escapeHtml(targetHref)}" target="_blank" rel="noopener noreferrer"${downloadAttr} class="material-link">${linkText}</a>`
+                        : `<span class="status-err">مرفق غير متاح</span>`
                     }
                     ${
-                      isAuthorizedTeacher
+                      isAdminUser
                         ? `<button type="button" class="btn-danger" data-delete-id="${escapeHtml(mat.id)}">حذف</button>`
                         : ""
                     }
@@ -953,16 +1065,16 @@
         })
         .join("");
 
-      if (isAuthorizedTeacher && db) {
+      if (isAdminUser && db) {
         teachersLibraryGrid.querySelectorAll("[data-delete-id]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const id = btn.dataset.deleteId;
             if (!id) return;
             try {
               await db.ref(`teachers_library/${id}`).remove();
-              setMessage(dashboardMessage, "تم حذف المحاضرة بنجاح.");
+              setMessage(dashboardMessage, "تم حذف المادة بنجاح.");
             } catch (err) {
-              setMessage(dashboardMessage, "تعذر حذف المحاضرة: " + err.message, true);
+              setMessage(dashboardMessage, "تعذر حذف المادة: " + err.message, true);
             }
           });
         });
@@ -978,26 +1090,19 @@
       auth = firebase.auth();
       db = firebase.database();
 
-      auth.onAuthStateChanged(async (user) => {
+      auth.onAuthStateChanged((user) => {
         currentUser = user;
         const emailLower = (user && user.email ? user.email : "").trim().toLowerCase();
-        isAuthorizedTeacher = Boolean(user && emailLower === AUTHORIZED_TEACHER_EMAIL.toLowerCase());
+        isAdminUser = Boolean(user && emailLower === ADMIN_DELETE_EMAIL.toLowerCase());
 
-        if (user && isAuthorizedTeacher) {
-          authStatusText.textContent = "تم تسجيل الدخول كأستاذ معتمد";
+        if (user) {
+          authStatusText.textContent = "تم تسجيل الدخول: يمكنك الآن إضافة اسمك ومادتك ومحاضراتك";
           toggleLoginBtn.classList.add("hidden");
           logoutBtn.classList.remove("hidden");
           loginPanel.classList.add("hidden");
           teacherDashboard.classList.remove("hidden");
-        } else if (user && !isAuthorizedTeacher) {
-          authStatusText.textContent = "هذا الحساب غير مخوّل لإدارة مكتبات الأساتذة";
-          toggleLoginBtn.classList.add("hidden");
-          logoutBtn.classList.remove("hidden");
-          teacherDashboard.classList.add("hidden");
-          setMessage(authMessage, "هذا الحساب غير مخوّل لإدارة المحاضرات.", true);
-          await auth.signOut();
         } else {
-          authStatusText.textContent = "وضع التصفح: متاح للجميع";
+          authStatusText.textContent = "وضع التصفح: متاح للجميع (سجّل الدخول لإضافة اسمك ومادتك)";
           toggleLoginBtn.classList.remove("hidden");
           logoutBtn.classList.add("hidden");
           teacherDashboard.classList.add("hidden");
@@ -1038,22 +1143,70 @@
 
       addMaterialForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (!currentUser || !isAuthorizedTeacher) {
-          setMessage(dashboardMessage, "يجب تسجيل الدخول بحساب الأستاذ المعتمد أولاً.", true);
+        if (!currentUser) {
+          loginPanel.classList.remove("hidden");
+          setMessage(authMessage, "يرجى تسجيل الدخول أولاً لإضافة اسمك والمادة والمواد الدراسية.", true);
           return;
         }
 
         const teacherName = document.getElementById("teacherName").value.trim();
         const subject = document.getElementById("teacherSubject").value.trim();
         const title = document.getElementById("lectureTitle").value.trim();
-        const type = document.getElementById("lectureType").value;
-        const rawUrl = document.getElementById("lectureUrl").value.trim();
+        const type = lectureTypeSelect.value;
         const teacherInfo = document.getElementById("teacherInfo").value.trim();
-        const safeUrl = normalizeUrl(rawUrl);
 
-        if (!safeUrl) {
-          setMessage(dashboardMessage, "يرجى إدخال رابط صحيح يبدأ بـ https:// أو http://", true);
-          return;
+        let fileData = "";
+        let fileName = "";
+        let safeUrl = "";
+
+        if (type === "upload") {
+          const selectedFile = lectureFileInput.files && lectureFileInput.files[0];
+          if (!selectedFile) {
+            setMessage(dashboardMessage, "يرجى اختيار ملف من جهازك أولاً.", true);
+            return;
+          }
+
+          saveMaterialBtn.disabled = true;
+          try {
+            if (selectedFile.type && selectedFile.type.startsWith("image/")) {
+              setMessage(dashboardMessage, "جاري ضغط الصورة لتقليل حجمها...");
+              const compressed = await compressImageFile(selectedFile);
+              if (compressed.approxBytes > MAX_DIRECT_FILE_BYTES) {
+                setMessage(dashboardMessage, "حجم الصورة بعد الضغط ما زال أكبر من 2 MB. اختر صورة أصغر.", true);
+                saveMaterialBtn.disabled = false;
+                return;
+              }
+              fileData = normalizeSafeHref(compressed.dataUrl);
+              fileName = selectedFile.name.replace(/\.(png|webp|jpeg|jpg)$/i, ".jpg");
+            } else {
+              if (selectedFile.size > MAX_DIRECT_FILE_BYTES) {
+                setMessage(dashboardMessage, "حجم الملف أكبر من 2 MB. للكتب الكبيرة اختر 'كتاب كامل (رابط تحميل / قراءة مباشر)'.", true);
+                saveMaterialBtn.disabled = false;
+                return;
+              }
+              setMessage(dashboardMessage, "جاري تجهيز الملف...");
+              const rawDataUrl = await readFileAsDataUrl(selectedFile);
+              fileData = normalizeSafeHref(rawDataUrl);
+              fileName = selectedFile.name;
+            }
+
+            if (!fileData) {
+              setMessage(dashboardMessage, "نوع الملف غير مدعوم للرفع المباشر.", true);
+              saveMaterialBtn.disabled = false;
+              return;
+            }
+          } catch (readErr) {
+            setMessage(dashboardMessage, readErr.message, true);
+            saveMaterialBtn.disabled = false;
+            return;
+          }
+        } else {
+          safeUrl = normalizeSafeHref(lectureUrlInput.value);
+          if (!safeUrl) {
+            setMessage(dashboardMessage, "يرجى إدخال رابط صحيح يبدأ بـ https:// أو http://", true);
+            return;
+          }
+          saveMaterialBtn.disabled = true;
         }
 
         try {
@@ -1066,15 +1219,20 @@
             title,
             type,
             url: safeUrl,
-            addedBy: currentUser.email || currentUser.uid,
+            fileData,
+            fileName,
+            addedByUid: currentUser.uid,
             createdAt: Date.now()
           });
 
           document.getElementById("lectureTitle").value = "";
-          document.getElementById("lectureUrl").value = "";
-          setMessage(dashboardMessage, "تم حفظ معلوماتك ونشر المحاضرة في مكتبتك بنجاح.");
+          lectureUrlInput.value = "";
+          lectureFileInput.value = "";
+          setMessage(dashboardMessage, "تم حفظ اسمك ومادتك ونشر المادة في مكتبتك بنجاح.");
         } catch (err) {
           setMessage(dashboardMessage, "حدث خطأ أثناء الحفظ: " + err.message, true);
+        } finally {
+          saveMaterialBtn.disabled = false;
         }
       });
 
