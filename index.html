@@ -652,13 +652,13 @@
 
         <div class="auth-box hidden" id="loginPanel">
           <h3>تسجيل دخول الأساتذة</h3>
-          <p>سجّل الدخول بحساب الأستاذ المعتمد (alshammariw5@gmail.com) لإضافة معلوماتك وإنشاء مكتبتك ورفع روابط Google Drive وفيديوهات YouTube.</p>
+          <p>سجّل الدخول بحساب الأستاذ المعتمد لإضافة معلوماتك وإنشاء مكتبتك ورفع روابط Google Drive وفيديوهات YouTube.</p>
 
           <form id="emailLoginForm">
             <div class="form-grid">
               <div class="form-group">
                 <label for="loginEmail">البريد الإلكتروني</label>
-                <input type="email" id="loginEmail" placeholder="alshammariw5@gmail.com" required />
+                <input type="email" id="loginEmail" placeholder="أدخل البريد الإلكتروني المعتمد" required />
               </div>
               <div class="form-group">
                 <label for="loginPassword">كلمة السر</label>
@@ -984,7 +984,7 @@
         isAuthorizedTeacher = Boolean(user && emailLower === AUTHORIZED_TEACHER_EMAIL.toLowerCase());
 
         if (user && isAuthorizedTeacher) {
-          authStatusText.textContent = `تم تسجيل الدخول كأستاذ معتمد: ${user.email}`;
+          authStatusText.textContent = "تم تسجيل الدخول كأستاذ معتمد";
           toggleLoginBtn.classList.add("hidden");
           logoutBtn.classList.remove("hidden");
           loginPanel.classList.add("hidden");
@@ -994,7 +994,7 @@
           toggleLoginBtn.classList.add("hidden");
           logoutBtn.classList.remove("hidden");
           teacherDashboard.classList.add("hidden");
-          setMessage(authMessage, `يُسمح بالدخول لإدارة المحاضرات لحساب ${AUTHORIZED_TEACHER_EMAIL} فقط.`, true);
+          setMessage(authMessage, "هذا الحساب غير مخوّل لإدارة المحاضرات.", true);
           await auth.signOut();
         } else {
           authStatusText.textContent = "وضع التصفح: متاح للجميع";
@@ -1020,7 +1020,6 @@
       googleLoginBtn.addEventListener("click", async () => {
         try {
           const provider = new firebase.auth.GoogleAuthProvider();
-          provider.setCustomParameters({ login_hint: AUTHORIZED_TEACHER_EMAIL });
           await auth.signInWithPopup(provider);
           setMessage(authMessage, "تم تسجيل الدخول عبر Google بنجاح.");
         } catch (err) {
@@ -1040,7 +1039,7 @@
       addMaterialForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!currentUser || !isAuthorizedTeacher) {
-          setMessage(dashboardMessage, `يجب تسجيل الدخول بحساب ${AUTHORIZED_TEACHER_EMAIL} أولاً.`, true);
+          setMessage(dashboardMessage, "يجب تسجيل الدخول بحساب الأستاذ المعتمد أولاً.", true);
           return;
         }
 
