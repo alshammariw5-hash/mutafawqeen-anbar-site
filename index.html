@@ -249,10 +249,15 @@
       overflow: hidden;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
       padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .card.no-pad {
       padding: 0;
+      gap: 0;
     }
 
     .principal-card {
@@ -290,17 +295,30 @@
 
     .news-body {
       padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .news-body h3,
     .card h3 {
       color: var(--primary);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .news-body p,
     .card p {
       color: var(--muted);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
     }
 
     .badge {
@@ -311,7 +329,8 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      align-self: flex-start;
     }
 
     .badge-video {
@@ -360,6 +379,20 @@
       border-radius: 12px;
       padding: 20px;
       margin-bottom: 24px;
+    }
+
+    .sub-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .sub-panel h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
     }
 
     .form-grid {
@@ -620,7 +653,7 @@
 
     <section id="announcements">
       <h2 class="section-title">الإعلانات والتنويهات الإدارية</h2>
-      <div class="grid-3">
+      <div class="grid-3" id="announcementsGrid">
         <div class="card">
           <span class="badge">توجيهات الدوام</span>
           <h3>الالتزام بالزي والانضباط المدرسي</h3>
@@ -641,14 +674,16 @@
 
     <section id="news">
       <h2 class="section-title">أحدث الأخبار والأنشطة</h2>
-      <div class="grid-2">
+      <div class="grid-2" id="newsGrid">
         <article class="card no-pad news-card">
           <img src="news-1.jpg" alt="نشاط علمي ومختبري في ثانوية المتفوقين الثانية في الأنبار" />
           <div class="news-body">
-            <h3>تفعيل المختبرات العلمية والتجارب التطبيقية</h3>
-            <p>
-              ضمن خطة ثانوية المتفوقين الثانية في الأنبار لتعزيز الجانب العملي، يواصل طلبتنا إجراء التجارب المختبرية بإشراف مدرسي المواد العلمية لترسيخ المفاهيم النظرية وتنمية مهارات البحث والاستكشاف.
-            </p>
+            <div>
+              <h3>تفعيل المختبرات العلمية والتجارب التطبيقية</h3>
+              <p>
+                ضمن خطة ثانوية المتفوقين الثانية في الأنبار لتعزيز الجانب العملي، يواصل طلبتنا إجراء التجارب المختبرية بإشراف مدرسي المواد العلمية لترسيخ المفاهيم النظرية وتنمية مهارات البحث والاستكشاف.
+              </p>
+            </div>
           </div>
         </article>
       </div>
@@ -658,7 +693,7 @@
       <h2 class="section-title">مكتبات المدرسين والمحاضرات العلمية</h2>
       <div class="card">
         <div class="library-topbar">
-          <div class="auth-status" id="authStatusText">وضع التصفح: متاح للجميع (سجّل الدخول لإضافة اسمك ومادتك)</div>
+          <div class="auth-status" id="authStatusText">وضع التصفح: متاح للجميع (سجّل الدخول للإضافة والنشر)</div>
           <div class="material-actions">
             <button type="button" class="btn btn-sm" id="toggleLoginBtn">دخول الأساتذة</button>
             <button type="button" class="btn btn-sm btn-outline hidden" id="logoutBtn">تسجيل الخروج</button>
@@ -667,7 +702,7 @@
 
         <div class="auth-box hidden" id="loginPanel">
           <h3>تسجيل دخول الأساتذة</h3>
-          <p>يجب تسجيل الدخول أولاً ليتمكن الأستاذ من إضافة اسمه ومادته ونشر الكتب والمحاضرات في مكتبته.</p>
+          <p>يجب تسجيل الدخول أولاً لإضافة الأسماء والمواد والكتب والمحاضرات، أو نشر إعلان أو خبر أو إنجاز جديد.</p>
 
           <form id="emailLoginForm">
             <div class="form-grid">
@@ -740,6 +775,46 @@
             </div>
           </form>
           <div id="dashboardMessage" class="status-msg"></div>
+
+          <div class="sub-panel">
+            <h4>نشر إعلان أو خبر أو إنجاز جديد للمدرسة</h4>
+            <p class="file-hint">يظهر المحتوى مباشرة في القسم المختار على الصفحة الرئيسية بعد الحفظ.</p>
+
+            <form id="addPostForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="postSection">القسم</label>
+                  <select id="postSection">
+                    <option value="announcements">الإعلانات والتنويهات الإدارية</option>
+                    <option value="news">أحدث الأخبار والأنشطة</option>
+                    <option value="achievements">ركائز التميز والإنجاز</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="postBadge">تصنيف / شارة قصيرة</label>
+                  <input type="text" id="postBadge" placeholder="مثال: إعلان إداري، نشاط علمي، إنجاز وزاري" />
+                </div>
+                <div class="form-group">
+                  <label for="postTitle">العنوان</label>
+                  <input type="text" id="postTitle" placeholder="اكتب عنوان الإعلان أو الخبر أو الإنجاز" required />
+                </div>
+                <div class="form-group">
+                  <label for="postImageFile">صورة مرفقة (اختياري - تُضغط تلقائياً)</label>
+                  <input type="file" id="postImageFile" accept="image/jpeg,image/png,image/webp" />
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 12px;">
+                <label for="postBody">التفاصيل</label>
+                <textarea id="postBody" placeholder="اكتب نص الإعلان أو الخبر أو الإنجاز هنا..." required></textarea>
+              </div>
+
+              <div class="material-actions" style="margin-top: 14px;">
+                <button type="submit" class="btn btn-sm" id="savePostBtn">نشر في الموقع</button>
+              </div>
+            </form>
+            <div id="postMessage" class="status-msg"></div>
+          </div>
         </div>
 
         <div class="filter-bar" id="subjectFilterBar">
@@ -756,7 +831,7 @@
 
     <section id="achievements">
       <h2 class="section-title">ركائز التميز والإنجاز</h2>
-      <div class="grid-2">
+      <div class="grid-2" id="achievementsGrid">
         <div class="card">
           <h3>التفوق الأكاديمي والمنافسة العلمية</h3>
           <p>تحرص المدرسة على إعداد طلبتها للمشاركة الفاعلة في الأولمبياد العلمي والمسابقات الوزارية، وتحقيق نسب نجاح ومعدلات متقدمة تليق باسم ثانوية المتفوقين.</p>
@@ -817,6 +892,9 @@
     let currentUser = null;
     let isAdminUser = false;
     let allMaterials = [];
+    let allAnnouncements = [];
+    let allNews = [];
+    let allAchievements = [];
     let selectedSubject = "ALL";
 
     const toggleLoginBtn = document.getElementById("toggleLoginBtn");
@@ -835,8 +913,23 @@
     const lectureUrlInput = document.getElementById("lectureUrl");
     const saveMaterialBtn = document.getElementById("saveMaterialBtn");
     const dashboardMessage = document.getElementById("dashboardMessage");
+    const addPostForm = document.getElementById("addPostForm");
+    const postSectionSelect = document.getElementById("postSection");
+    const postBadgeInput = document.getElementById("postBadge");
+    const postTitleInput = document.getElementById("postTitle");
+    const postImageFileInput = document.getElementById("postImageFile");
+    const postBodyInput = document.getElementById("postBody");
+    const savePostBtn = document.getElementById("savePostBtn");
+    const postMessage = document.getElementById("postMessage");
     const teachersLibraryGrid = document.getElementById("teachersLibraryGrid");
     const subjectFilterBar = document.getElementById("subjectFilterBar");
+    const announcementsGrid = document.getElementById("announcementsGrid");
+    const newsGrid = document.getElementById("newsGrid");
+    const achievementsGrid = document.getElementById("achievementsGrid");
+
+    const defaultAnnouncementsHtml = announcementsGrid.innerHTML;
+    const defaultNewsHtml = newsGrid.innerHTML;
+    const defaultAchievementsHtml = achievementsGrid.innerHTML;
 
     function syncInputMode() {
       const isUpload = lectureTypeSelect.value === "upload";
@@ -918,6 +1011,94 @@
         reader.onerror = () => reject(new Error("تعذر قراءة الصورة."));
         reader.readAsDataURL(file);
       });
+    }
+
+    function renderDynamicPosts() {
+      const sortedAnn = [...allAnnouncements].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      announcementsGrid.innerHTML =
+        sortedAnn
+          .map((item) => {
+            const safeImg = normalizeSafeHref(item.imageData || "");
+            return `
+              <div class="card">
+                <div>
+                  ${item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : ""}
+                  <h3>${escapeHtml(item.title)}</h3>
+                  <p>${escapeHtml(item.body)}</p>
+                </div>
+                ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title)}" style="width:100%;height:180px;object-fit:cover;border-radius:8px;" />` : ""}
+                ${
+                  isAdminUser
+                    ? `<div class="card-footer-actions"><button type="button" class="btn-danger" data-delete-post="school_announcements/${escapeHtml(item.id)}">حذف</button></div>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("") + defaultAnnouncementsHtml;
+
+      const sortedNews = [...allNews].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      newsGrid.innerHTML =
+        sortedNews
+          .map((item) => {
+            const safeImg = normalizeSafeHref(item.imageData || "");
+            return `
+              <article class="card no-pad news-card">
+                ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title)}" />` : ""}
+                <div class="news-body">
+                  <div>
+                    ${item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : ""}
+                    <h3>${escapeHtml(item.title)}</h3>
+                    <p>${escapeHtml(item.body)}</p>
+                  </div>
+                  ${
+                    isAdminUser
+                      ? `<div class="card-footer-actions"><button type="button" class="btn-danger" data-delete-post="school_news/${escapeHtml(item.id)}">حذف</button></div>`
+                      : ""
+                  }
+                </div>
+              </article>
+            `;
+          })
+          .join("") + defaultNewsHtml;
+
+      const sortedAch = [...allAchievements].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      achievementsGrid.innerHTML =
+        sortedAch
+          .map((item) => {
+            const safeImg = normalizeSafeHref(item.imageData || "");
+            return `
+              <div class="card">
+                <div>
+                  ${item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : ""}
+                  <h3>${escapeHtml(item.title)}</h3>
+                  <p>${escapeHtml(item.body)}</p>
+                </div>
+                ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title)}" style="width:100%;height:180px;object-fit:cover;border-radius:8px;" />` : ""}
+                ${
+                  isAdminUser
+                    ? `<div class="card-footer-actions"><button type="button" class="btn-danger" data-delete-post="school_achievements/${escapeHtml(item.id)}">حذف</button></div>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("") + defaultAchievementsHtml;
+
+      if (isAdminUser && db) {
+        document.querySelectorAll("[data-delete-post]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const path = btn.dataset.deletePost;
+            if (!path) return;
+            try {
+              await db.ref(path).remove();
+              setMessage(postMessage, "تم حذف المنشور بنجاح.");
+            } catch (err) {
+              setMessage(postMessage, "تعذر حذف المنشور: " + err.message, true);
+            }
+          });
+        });
+      }
     }
 
     function renderFilters(teachersMap) {
@@ -1096,18 +1277,19 @@
         isAdminUser = Boolean(user && emailLower === ADMIN_DELETE_EMAIL.toLowerCase());
 
         if (user) {
-          authStatusText.textContent = "تم تسجيل الدخول: يمكنك الآن إضافة اسمك ومادتك ومحاضراتك";
+          authStatusText.textContent = "تم تسجيل الدخول: يمكنك الآن الإضافة والنشر";
           toggleLoginBtn.classList.add("hidden");
           logoutBtn.classList.remove("hidden");
           loginPanel.classList.add("hidden");
           teacherDashboard.classList.remove("hidden");
         } else {
-          authStatusText.textContent = "وضع التصفح: متاح للجميع (سجّل الدخول لإضافة اسمك ومادتك)";
+          authStatusText.textContent = "وضع التصفح: متاح للجميع (سجّل الدخول للإضافة والنشر)";
           toggleLoginBtn.classList.remove("hidden");
           logoutBtn.classList.add("hidden");
           teacherDashboard.classList.add("hidden");
         }
         renderLibrary();
+        renderDynamicPosts();
       });
 
       emailLoginForm.addEventListener("submit", async (e) => {
@@ -1236,6 +1418,65 @@
         }
       });
 
+      addPostForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentUser) {
+          loginPanel.classList.remove("hidden");
+          setMessage(authMessage, "يرجى تسجيل الدخول أولاً لنشر إعلان أو خبر أو إنجاز.", true);
+          return;
+        }
+
+        const sectionKey = postSectionSelect.value;
+        const badge = postBadgeInput.value.trim();
+        const title = postTitleInput.value.trim();
+        const body = postBodyInput.value.trim();
+        const imgFile = postImageFileInput.files && postImageFileInput.files[0];
+
+        let imageData = "";
+        savePostBtn.disabled = true;
+
+        try {
+          if (imgFile) {
+            setMessage(postMessage, "جاري ضغط الصورة...");
+            const compressed = await compressImageFile(imgFile, 900, 0.7);
+            if (compressed.approxBytes > 1024 * 1024) {
+              setMessage(postMessage, "حجم الصورة ما زال كبيراً. اختر صورة أصغر.", true);
+              savePostBtn.disabled = false;
+              return;
+            }
+            imageData = normalizeSafeHref(compressed.dataUrl);
+          }
+
+          const dbPathMap = {
+            announcements: "school_announcements",
+            news: "school_news",
+            achievements: "school_achievements"
+          };
+          const targetPath = dbPathMap[sectionKey] || "school_announcements";
+          const newRef = db.ref(targetPath).push();
+
+          await newRef.set({
+            id: newRef.key,
+            badge,
+            title,
+            body,
+            imageData,
+            addedByUid: currentUser.uid,
+            createdAt: Date.now()
+          });
+
+          postBadgeInput.value = "";
+          postTitleInput.value = "";
+          postBodyInput.value = "";
+          postImageFileInput.value = "";
+          setMessage(postMessage, "تم النشر بنجاح في الموقع.");
+        } catch (err) {
+          setMessage(postMessage, "تعذر النشر: " + err.message, true);
+        } finally {
+          savePostBtn.disabled = false;
+        }
+      });
+
       db.ref("teachers_library").on("value", (snapshot) => {
         const val = snapshot.val() || {};
         allMaterials = Object.entries(val).map(([key, data]) => ({
@@ -1243,6 +1484,33 @@
           ...data
         }));
         renderLibrary();
+      });
+
+      db.ref("school_announcements").on("value", (snapshot) => {
+        const val = snapshot.val() || {};
+        allAnnouncements = Object.entries(val).map(([key, data]) => ({
+          id: key,
+          ...data
+        }));
+        renderDynamicPosts();
+      });
+
+      db.ref("school_news").on("value", (snapshot) => {
+        const val = snapshot.val() || {};
+        allNews = Object.entries(val).map(([key, data]) => ({
+          id: key,
+          ...data
+        }));
+        renderDynamicPosts();
+      });
+
+      db.ref("school_achievements").on("value", (snapshot) => {
+        const val = snapshot.val() || {};
+        allAchievements = Object.entries(val).map(([key, data]) => ({
+          id: key,
+          ...data
+        }));
+        renderDynamicPosts();
       });
     } else {
       teachersLibraryGrid.innerHTML = `
